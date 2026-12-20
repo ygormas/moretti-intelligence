@@ -1,0 +1,31 @@
+{
+  "versao": "0.1.0",
+  "estado": "proposta",
+  "requisitos": [
+    {
+      "id": "RF-001",
+      "titulo": "Ler uma síntese em português",
+      "aceite": "Exibir título, resumo, fonte, data original, data editorial e link para o original. Sem itens, informar indisponibilidade."
+    },
+    {
+      "id": "RF-002",
+      "titulo": "Conferir a versão",
+      "aceite": "Mostrar SHA com link permanente e instruções de reprodução. Sem execução, mostrar Aguardando avaliação."
+    },
+    {
+      "id": "RNF-001",
+      "titulo": "Navegar com teclado e temas claro pastel e escuro",
+      "aceite": "Testar foco visível e ausência de rolagem horizontal a 360 e 1280 px no caminho /moretti-intelligence/."
+    },
+    {
+      "id": "RS-001",
+      "titulo": "Validar o índice antes da publicação",
+      "aceite": "Usar dados sintéticos para confirmar rejeição de rascunhos, campos ausentes e URLs fora da lista HTTPS. Não gerar artefato com entrada inválida."
+    },
+    {
+      "id": "RS-002",
+      "titulo": "Separar verificação e deploy",
+      "aceite": "Executar lint, testes, Gitleaks, Semgrep e build no PR sem acesso a publicação. Falha preserva última versão válida."
+    }
+  ]
+}
