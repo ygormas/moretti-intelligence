@@ -1,35 +1,49 @@
-# Moretti Intelligence · visão da v0.1.0
+# Moretti Intelligence · proposta da v0.1.0
 - Origem: chatgpt · 2026-12-22
-- Estado: proposta de G2 · PRO-182 · trilha M · alvo ASVS L2
+- PRO-182 · G2 em revisão · trilha M · alvo ASVS L2
 
-## Para quem e para quê
-Um leitor brasileiro quer entender uma notícia internacional de IA ou segurança, identificar o que a fonte afirmou e distinguir a interpretação editorial. Um avaliador técnico quer identificar a versão que está vendo e reproduzir a verificação sem confiar apenas em um placar.
+## Problema e decisão de produto
+O leitor brasileiro precisa distinguir o que uma fonte internacional informou da interpretação editorial em português. Quem avalia a engenharia precisa identificar a versão entregue e reproduzir as verificações.
 
-## Primeira entrega proposta
-A capa apresenta uma síntese aprovada manualmente. A matéria mantém texto em português, crédito, datas e acesso à fonte. A seção Engenharia aberta leva ao commit do build, aos passos para reproduzi-lo e ao estado da avaliação. A interface usa a identidade Intelligence v2.1 da família Moretti Labs em dois temas. Sem edição, informar a ausência. Em caso de falha de validação, preservar a edição anterior.
+Em 22/12/2026, após o parecer sobre 9f62a84, o dono aprovou dividir o resultado do G1 em etapas e incluir os dois tipos de matéria. A v0.1.0 entrega a leitura de uma amostra aprovada manualmente e a rastreabilidade do build. Adia coleta automática e Security Evals para permitir verificar publicação e versão antes de automatizar a entrada e medir alterações. O objetivo original continua válido. A primeira versão sozinha não demonstra a eficácia de um agente.
 
-Os [cinco requisitos e seus critérios](backlog/requisitos.json) definem a proposta. As [decisões de publicação](adr/0001-static-publishing.md), [evidências](adr/0002-evidence.md) e o [modelo de ameaças](threat-model.md) aguardam revisão independente.
+## Experiência e limites
+A primeira edição propõe no mínimo duas matérias, uma de cada tipo. O destaque é a mais recente por data editorial, com desempate pelo menor ID. A lista exibe todas as restantes sem repetição. O leitor pode abrir cada item e retornar à capa. O estado vazio atende um índice válido sem matérias, não substitui a amostra de lançamento.
 
-## Conferência do protótipo G2.2
-Referência de UX de 20/12/2026. Acesso pelo PRO-182. SHA-256 do HTML conferido em 22/12/2026
+- Síntese externa tem crédito institucional, Data original, Data editorial, link e blocos “O que diz a fonte” e “Leitura editorial”. O editor confronta os blocos com a fonte antes do push. O validador só verifica estrutura.
+- Autoral usa assinatura Moretti Labs, rótulo “Autoral” e Data editorial. Não exigir referência inexistente. Declarar uso ou ausência de IA no texto e, se incorporadas futuramente, nas imagens. Exibir correções datadas com motivo e trecho afetado.
+- Engenharia aberta exibe SHA do build, permalink e passos de reprodução. Até existir execução verificável, usar “Aguardando avaliação”. Sem contas ou telemetria próprias.
 
+## Matriz de evidências do G2.2
+HTML conferido pelo executor e pelo revisor. SHA-256
 `8ff7f02c67ac03cea1154795e8d030e2fa62cdbfb9ba0853e8060f633b6199ff`
 
-| Experiência observada | Vínculo | Limite da evidência |
+| Observado | Requisito | Prova pendente |
 |---|---|---|
-| Capa ilustrada, três sínteses históricas do NIST e um texto autoral | RF-001 | Atribuição demonstrada. Distinguir autoria própria de fonte externa. Falta comprovar acervo vazio. Imagens e volume não são critérios de aceite. |
-| Engenharia aberta e Evals | RF-002 | ab8d0d2 identifica documentos. Falta o SHA de um build real e a reprodução limpa. |
-| Marca, dois temas, teclado e larguras | RNF-001 | Testes parciais do HTML. Repetir na aplicação publicada sob o subdiretório, inclusive o percurso reverso. |
-| Laboratório de cinco etapas com três entradas | RS-001 | Simula fonte e aprovação. Não valida o índice, a origem da URL ou o pacote final. |
-| HTML independente | RS-002 | Não comprova controles do PR, permissões, deploy ou recuperação. |
+| Três sínteses e uma peça própria, capa com imagens | RF-001 | Rotular as datas por extenso, testar lista, ausência, autoria, avisos, correções e rejeição editorial. |
+| Engenharia aberta aponta para ab8d0d2 | RF-002 | Substituir referência documental pelo SHA do build e reproduzir em checkout limpo. |
+| Marca Intelligence v2.1 e temas responsivos | RNF-001 | Medir contraste, atalho, teclado nos dois sentidos e caminho do projeto. |
+| Laboratório local com entradas fictícias | RS-001, RS-003 | Testar contrato do lote e política de conteúdo na implementação. Não reutilizar HTML dinâmico do protótipo. |
+| HTML independente | RS-002, RS-004, RS-005 | Evidenciar CI, isolamento, aprovação, integridade, recuperação e proteção da conta. |
 
-## O que fica fora desta versão
-- Demonstrado para discussão de UX: ilustrações, busca, navegação temática, catálogos de frameworks, regulação e certificações, leitura em voz e laboratório interativo. A reprodução sonora não foi confirmada. Manter texto acessível e controle de interrupção se a voz avançar.
-- Evolução prevista: coleta automática com aprovação humana, deduplicação e ranking, Security Evals com evidências no Moretti AI Security e, posteriormente, Evals editoriais. Reavaliar fontes, direitos de uso, privacidade e custos antes de integrar.
-- Ideias sem compromisso de entrega: trilhas, glossário, vídeos e comparadores. Sem contas, rastreamento ou serviços pagos nesta proposta.
+## Backlog e arquitetura
+[JSON de trabalho](backlog/requisitos.json) · [Publicação](adr/0001-static-publishing.md) · [Evidências](adr/0002-evidence.md) · [Stack e custos](adr/0003-stack-hosting.md) · [Regras](arquitetura/regras.md) · [Ameaças](threat-model.md).
 
-## Como conferir o resultado
-Registrar matérias externas com crédito e datas completos sobre o total publicado, além de verificações reproduzidas sobre tentativas em checkout limpo. Publicar contagens e versão. Denominador zero significa sem dados. Exigir todos os casos obrigatórios aprovados para o aceite. Separar qualidade do código, resultado do agente e preferência de leitura.
+V2 e V3 no JSON indicam prioridade futura, não versões semânticas ou datas. RF-003 e RF-004 preservam coleta com aprovação humana e Security Evals. RF-005 trata de Evals editoriais posteriores. Reexaminar fontes, direitos, privacidade e custos antes de cada integração. Busca, voz, imagens, filtros, catálogos e laboratório interativo são demonstrações sem compromisso de entrega na v0.1.0. Não há confirmação da qualidade sonora.
 
-## Decisões pendentes
-O dono valida a experiência e o recorte após o parecer independente. Confirmar se algum recurso demonstrativo entra na primeira versão e estimar impacto antes de mudar o JSON. Só após aceite registrar ADRs aceitos, dividir o trabalho no Linear e congelar os requisitos com seus IDs em PR próprio. Antes do laço, estabelecer teto de tempo e gasto por entrega.
+## Esforço e tetos propostos
+Estimativa técnica de 22/12/2026, sem histórico de velocidade deste portal. Cada linha corresponde a uma sessão com implementação, teste e registro do executor. Estimativa central considera reutilização do modelo e material editorial já curado. Margem para ajustes locais até o teto. Não inclui espera, revisão independente, produção de conteúdo ou correção extensa.
+
+| Entrega provável | Cobertura | Estimativa | Teto de tempo | Gasto novo máximo |
+|---|---|---:|---:|---:|
+| Verificação de PR com amostra fictícia e separação de permissões | RS-002, RS-004 | 3 h | 4 h | R$ 0 |
+| Validar as duas modalidades e rejeitar lote inválido | RF-001, RS-001 | 3 h | 4 h | R$ 0 |
+| Ler capa, lista e matéria com correção nos dois temas | RF-001, RNF-001, RS-003 | 3 h | 4 h | R$ 0 |
+| Conferir revisão e reproduzir build | RF-002, RS-004 | 2 h | 3 h | R$ 0 |
+| Ensaiar liberação, falha e recuperação fora de produção | RS-002, RS-005 | 2 h | 3 h | R$ 0 |
+| Total | | 13 h | 18 h | R$ 0 |
+
+Interromper ao atingir o teto ou prever gasto, registrar desvio e replanejar com o dono. Hipóteses de planejamento sujeitas a aceite, sem habilitar o laço ou reservar agenda. Cotas e fontes no ADR 0003.
+
+## Aceite e medição
+Conferir completude de crédito e datas por matéria externa e reproduções bem-sucedidas por tentativa em checkout limpo. Registrar numeradores, denominadores e SHA. Denominador zero significa sem dados. Exigir todos os critérios MVP demonstrados para aceite da entrega. Antes da construção, concluir revisão de G2, aceite das decisões e tetos, criação dos slices e baseline por PR próprio.
