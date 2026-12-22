@@ -18,4 +18,9 @@ O portal público precisa manter crédito e contexto editorial, funcionar sob /m
 Uma API persistente facilitaria atualizações imediatas, mas exigiria operação adicional. Acesso a feeds pelo navegador impediria garantir a mesma seleção revisada para todos.
 
 ## Consequências
-Cada edição exige build. Estimativa incremental mensal de R$ 0 condicionada aos recursos já incluídos e sem APIs pagas. Confirmar cotas e bloquear gasto não autorizado. O teto do laço e o limite de tempo continuam pendentes. Falha prévia mantém a versão no ar. Se o problema surgir depois, reverter por PR e publicar a reconstrução do último conteúdo aprovado com nova autorização. Não apagar histórico.
+Cada edição exige build. Custo e tetos propostos no [ADR 0003](0003-stack-hosting.md) e no [PRD](../prd.md). Falha prévia mantém a versão no ar. Se o problema surgir depois, reverter por PR e publicar a reconstrução do último conteúdo aprovado com nova autorização. Não apagar histórico.
+
+## Aprovação e ensaio
+O dono autoriza cada deploy pelo ambiente github-pages com revisor obrigatório, branch main e bypass desabilitado. Sem essas proteções não publicar. O PR de fork usa pull_request com leitura mínima, sem segredos ou execução privilegiada. Não consumir artefato nem cache de origem não confiável no deploy.
+
+O ensaio usa um adaptador em memória com a edição A ativa, candidato B e falha simulada entre a validação e a troca. Verificar que A permanece ativa, B não é promovida e a falha é registrada. Repetir com autorização ausente, branch distinta e integridade divergente. O controle positivo autorizado promove B. Sem chamadas ao Pages. O ensaio não comprova atomicidade do provedor. Na ativação, conferir o SHA servido e executar o plano de recuperação se necessário.
