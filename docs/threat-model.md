@@ -1,28 +1,68 @@
-# Modelo de ameaças · fluxo editorial crítico
+# Modelo de ameaças · edição, publicação e leitura
 - Origem: chatgpt · 2026-12-22
-- Estado: proposta para revisão independente · trilha M · alvo ASVS L2
+- Trilha M · alvo ASVS L2 · revisão G2 · SCR-065
+
+## Dados e limites de confiança
+Proteger material ainda privado, integridade da edição, identidade do aprovador e versão servida. Cada travessia entre blocos exige nova verificação. O Git público já é divulgação, mesmo antes do deploy.
 
 ```mermaid
 flowchart TD
- A[Fonte externa] --> B[Curadoria privada]
- B --> C{Aprovação humana}
- C -->|Pendente| D[Reter em privado]
- C -->|Liberado| E[PR público]
- E --> F[CI somente leitura]
- F -->|Falha| G[Bloquear alteração]
- F -->|Passou| H[Merge pelo dono]
- H --> I[Build da main e SHA]
- I -->|Inválido| J[Preservar edição]
- I -->|Válido| K[Autorização do dono]
- K --> L[Pages e leitor]
+ subgraph EXT[Externo não confiável]
+ F[Fonte] 
+ X[Fork público]
+ end
+ subgraph PRIV[Curadoria privada]
+ R[(Rascunhos)]
+ H{Revisão humana}
+ R --> H
+ H -->|Reter| R
+ end
+ subgraph PUB[Git público e CI sem privilégios]
+ P[(PR público)]
+ C[Verificação isolada]
+ P --> C
+ end
+ subgraph TRUST[Branch protegida e build confiável]
+ M[(main)]
+ B[Validar e reconstruir]
+ D[(Artefato e digest)]
+ M --> B --> D
+ end
+ subgraph PROD[Ambiente protegido]
+ A{Aprovação do dono}
+ S[(Pages)]
+ A -->|Autorizado| S
+ end
+ F -->|Texto e origem| R
+ H -->|Só material liberado| P
+ X -->|Contribuição não confiável| P
+ C -->|Checks e merge pelo dono| M
+ D -->|SHA e digest verificados| A
+ S -->|HTML com CSP| L[Navegador do leitor]
 ```
 
-| Fronteira e ativo | Risco | Controle e evidência exigida |
-|---|---|---|
-| Fonte → curadoria · autoria | Conteúdo falso, sem atribuição ou sem permissão | Editor confere original, datas e autorização antes do Git. RF-001 verifica o crédito visível. |
-| Curadoria → Git · confidencialidade | Rascunho, segredo ou dado pessoal exposto no primeiro push | Manter material privado fora do repositório. Inspeção local prévia. Gitleaks no PR é complementar e tardio para prevenir exposição inicial. Testar só com dados fictícios. |
-| Lote → índice · integridade | Texto ativo, URL enganosa ou aprovação forjada | RS-001 verifica campos, origem HTTPS exata e aprovação. Comparar com revisão humana. Testar texto literal e rejeição de lote misto sem artefato. |
-| PR → main · credenciais | Código não revisado obtém acesso ao deploy | RS-002 exige jobs separados, permissões mínimas, regras da branch e aprovação. Inspecionar permissões efetivas e retenção da versão anterior em falha simulada. |
-| Build → leitor · rastreabilidade | SHA incorreto ou simulação apresentada como resultado | RF-002 compara metadados com checkout e permalink. Divergência impede distribuição. Sem execução, nenhuma pontuação. |
+## Decisões STRIDE
+Mitigada designa controle especificado para a construção. Não significa controle implementado ou testado. Nenhum risco foi aceito em nome do dono.
 
-**Risco residual.** A fonte pode mudar depois da revisão. Registrar correção datada e seguir a recuperação do [ADR 0001](adr/0001-static-publishing.md). Em exposição de segredo, interromper a publicação e acionar revogação pelo dono. Reverter conteúdo não desfaz a exposição. Reavaliar fronteiras antes de coleta automática, voz remota ou integração de IA.
+| ID · classe | Travessia e impacto | Decisão e prova exigida | Requisito · checklist |
+|---|---|---|---|
+| A1 · S/T | Fonte → curadoria. Falsa atribuição ou opinião misturada à síntese, alta | Mitigada. Editor confronta original e separação dos blocos. Validador recusa origem fora da lista e tipo incoerente. | RS-001, RS-005 · SCR-067 |
+| A2 · I | Privado → Git. Exposição de segredo ou material retido, alta | Mitigada. Revisar antes do push, verificar segredos localmente e no PR. Só exemplos sintéticos. Parar e revogar em caso de exposição. | RS-002, RS-005 · SCR-039 |
+| A3 · E | Fork → CI. Obtenção de permissão de escrita ou credencial, alta | Mitigada. PR sem segredos, token somente leitura, sem checkout de fork em evento privilegiado. Conferir permissões e isolamento de cache. | RS-002 · SCR-066, SCR-067 |
+| A4 · T | Registro de pacotes e ações → build. Substituição de componente, alta | Mitigada. SHA integral das ações, lockfile, versões exatas, análise de manutenção e Dependabot. Ensaiar recusa de versão não fixada. | RS-004 · SCR-044, SCR-045, SCR-046, SCR-047 |
+| A5 · S/E | Conta → ambiente. Aprovação fraudulenta, alta | Mitigada. MFA, proteção de main, dono como revisor, sem bypass. Verificar recusa de ator indevido. Se houver suspeita, suspender deploy, revogar sessões e revalidar SHA em canal confiável. | RS-002, RS-005 · SCR-066, SCR-067 |
+| A6 · R/T | Build → Pages. Troca do pacote ou negação da autoria, alta | Mitigada. Validar SHA e digest contra registro do job confiável. Preservar ator, hora e execução em histórico restrito. Não interpolar entrada livre nos logs. | RS-004, RS-005 · SCR-047, SCR-056, SCR-057 |
+| A7 · T/E | Índice → navegador. Execução de script não autorizado, alta | Mitigada. Texto literal, lint B05 e CSP. Confirmar bloqueio de script sem hash em HTML de ensaio. | RS-001, RS-003 · SCR-066, SCR-067 |
+| A8 · D | Lote → build. Excesso de volume ou falha na entrega, média | Mitigada. Limites antes do processamento, falha fechada e teste com publicador em memória. | RS-001, RS-002 · SCR-066, SCR-067 |
+| A9 · T | Página em quadro de terceiro. Apresentação enganosa, baixa para leitura sem transação | Aberta. Sem ações sensíveis. Reavaliar hospedagem antes de introduzir contas ou operações de escrita. | RS-003 · SCR-066 |
+
+## Política de conteúdo e recuperação
+No início de head, depois do charset e antes de recursos, usar meta http-equiv="Content-Security-Policy". Gerar os hashes SHA-256 em base64 dos blocos finais confiáveis, sem incluir campos editoriais em código executável. Substituir os marcadores abaixo no build. Bloquear emissão com marcadores vazios ou literais.
+
+```text
+default-src 'none'; script-src 'sha256-HASH_JS'; style-src 'sha256-HASH_CSS'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'
+```
+
+Não depender de cabeçalhos personalizados. [A CSP em meta](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP) não implementa [frame-ancestors](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors). Referências consultadas em 22/12/2026. O protótipo usa handlers e HTML dinâmico e não serve de base executável para produção.
+
+Se o problema surgir após publicar, seguir [ADR 0001](adr/0001-static-publishing.md) e registrar correção. A reversão não remove informação já exposta. Reabrir o modelo antes de ingestão automática, síntese remota de voz ou tratamento de dados pessoais.
