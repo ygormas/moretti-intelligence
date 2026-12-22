@@ -5,27 +5,43 @@
     {
       "id": "RF-001",
       "titulo": "Ler uma síntese em português",
-      "aceite": "Exibir título, resumo, fonte, data original, data editorial e link para o original. Sem itens, informar indisponibilidade."
+      "aceite": "Dada uma síntese aprovada com título, texto em português, fonte, datas original e editorial e URL HTTPS autorizada, quando o leitor a abre, então vê esses campos e pode seguir o link original. Dado um índice válido vazio, quando a capa abre, então informa indisponibilidade sem inventar notícias.",
+      "onde_testar": "Capa e matéria",
+      "prioridade": "obrigatório na proposta",
+      "trilha": "M"
     },
     {
       "id": "RF-002",
       "titulo": "Conferir a versão",
-      "aceite": "Mostrar SHA com link permanente e instruções de reprodução. Sem execução, mostrar Aguardando avaliação."
+      "aceite": "Dado um build publicado, quando o leitor abre a seção, então encontra o SHA completo do código usado, permalink do commit e instruções de checkout, instalação, verificação e build reproduzíveis em ambiente limpo. Sem execução vinculada, exibir Aguardando avaliação sem pontuação. Um SHA só documental ou um replay não comprova execução do portal.",
+      "onde_testar": "Engenharia aberta",
+      "prioridade": "obrigatório na proposta",
+      "trilha": "M"
     },
     {
       "id": "RNF-001",
       "titulo": "Navegar com teclado e temas claro pastel e escuro",
-      "aceite": "Testar foco visível e ausência de rolagem horizontal a 360 e 1280 px no caminho /moretti-intelligence/."
+      "aceite": "Dadas larguras de 360 e 1280 px nos dois temas, quando o leitor navega por Tab, Shift+Tab e Enter, então alcança capa, matéria, fonte, controle de tema e Engenharia aberta com foco visível e sem rolagem horizontal. Usar marca horizontal Intelligence v2.1 de pelo menos 240 px no cabeçalho, variante adequada ao fundo, Inter com fallback system-ui, tema claro pastel e escuro. Verificar caminhos e retorno à capa.",
+      "onde_testar": "Portal sob /moretti-intelligence/",
+      "prioridade": "obrigatório na proposta",
+      "trilha": "M"
     },
     {
       "id": "RS-001",
       "titulo": "Validar o índice antes da publicação",
-      "aceite": "Usar dados sintéticos para confirmar rejeição de rascunhos, campos ausentes e URLs fora da lista HTTPS. Não gerar artefato com entrada inválida."
+      "aceite": "Dado um conjunto sintético válido, quando o validador recebe um rascunho, campo obrigatório vazio, data inválida, URL HTTP, credenciais na URL ou origem fora da lista HTTPS, então falha sem artefato publicável para cada caso, inclusive em lote misto. Com dados aprovados, tratar título e corpo como texto, aceitar somente origem exata configurada e manter rascunhos reais fora do Git público. Um lote vazio válido segue RF-001.",
+      "onde_testar": "Entrada do build Node.js",
+      "prioridade": "obrigatório na proposta",
+      "trilha": "M"
     },
     {
       "id": "RS-002",
       "titulo": "Separar verificação e deploy",
-      "aceite": "Executar lint, testes, Gitleaks, Semgrep e build no PR sem acesso a publicação. Falha preserva última versão válida."
+      "aceite": "Dado um PR, quando roda a verificação, então título convencional, Gitleaks, lint, testes, limites de dependências, Semgrep e build são conferidos sem credenciais de publicação. Evidenciar check obrigatório e configuração do Dependabot. Dada falha ou execução fora da main aprovada, então não publicar e preservar a edição anterior. Demonstrar em ambiente de teste. A publicação exige liberação do dono.",
+      "onde_testar": "PR, regras da branch e execução de publicação",
+      "prioridade": "obrigatório na proposta",
+      "trilha": "M"
     }
-  ]
+  ],
+  "origem": "chatgpt"
 }
