@@ -1,6 +1,6 @@
 # Modelo de ameaças · edição, publicação e leitura
 - Origem: chatgpt · 2026-12-22
-- Trilha M · alvo ASVS L2 · revisão G2 · SCR-065
+- Trilha M · alvo ASVS L2 · G2 aprovado em 23/12/2026 · SCR-065
 
 ## Dados e limites de confiança
 Proteger material ainda privado, integridade da edição, identidade do aprovador e versão servida. Cada travessia entre blocos exige nova verificação. O Git público já é divulgação, mesmo antes do deploy.
@@ -42,11 +42,11 @@ flowchart TD
 ```
 
 ## Decisões STRIDE
-Mitigada designa controle especificado para a construção. Não significa controle implementado ou testado. Nenhum risco foi aceito em nome do dono.
+Mitigada designa controle especificado para a construção. Não significa controle implementado ou testado. Apenas A9 foi aceita pelo dono, sob a condição abaixo.
 
 | ID · classe | Travessia e impacto | Decisão e prova exigida | Requisito · checklist |
 |---|---|---|---|
-| A1 · S/T | Fonte → curadoria. Falsa atribuição ou opinião misturada à síntese, alta | Mitigada. Editor confronta original e separação dos blocos. Validador recusa origem fora da lista e tipo incoerente. | RS-001, RS-005 · SCR-067 |
+| A1 · S/T | Fonte → curadoria. Falsa atribuição ou opinião misturada à síntese, alta | Mitigada. Editor confronta original e separação dos blocos. Exigir HTTPS sem credenciais e host DNS válido igual a nist.gov ou terminado em .nist.gov, inclusive após redirecionamento. Recusar nist.gov.exemplo.com, falsonist.gov e tipo incoerente. Confirmar fonte oficial por revisão humana. | RS-001, RS-005 · SCR-067 |
 | A2 · I | Privado → Git. Exposição de segredo ou material retido, alta | Mitigada. Revisar antes do push, verificar segredos localmente e no PR. Só exemplos sintéticos. Parar e revogar em caso de exposição. | RS-002, RS-005 · SCR-039 |
 | A3 · E | Fork → CI. Obtenção de permissão de escrita ou credencial, alta | Mitigada. PR sem segredos, token somente leitura, sem checkout de fork em evento privilegiado. Conferir permissões e isolamento de cache. | RS-002 · SCR-066, SCR-067 |
 | A4 · T | Registro de pacotes e ações → build. Substituição de componente, alta | Mitigada. SHA integral das ações, lockfile, versões exatas, análise de manutenção e Dependabot. Ensaiar recusa de versão não fixada. | RS-004 · SCR-044, SCR-045, SCR-046, SCR-047 |
@@ -54,7 +54,7 @@ Mitigada designa controle especificado para a construção. Não significa contr
 | A6 · R/T | Build → Pages. Troca do pacote ou negação da autoria, alta | Mitigada. Validar SHA e digest contra registro do job confiável. Preservar ator, hora e execução em histórico restrito. Não interpolar entrada livre nos logs. | RS-004, RS-005 · SCR-047, SCR-056, SCR-057 |
 | A7 · T/E | Índice → navegador. Execução de script não autorizado, alta | Mitigada. Texto literal, lint B05 e CSP. Confirmar bloqueio de script sem hash em HTML de ensaio. | RS-001, RS-003 · SCR-066, SCR-067 |
 | A8 · D | Lote → build. Excesso de volume ou falha na entrega, média | Mitigada. Limites antes do processamento, falha fechada e teste com publicador em memória. | RS-001, RS-002 · SCR-066, SCR-067 |
-| A9 · T | Página em quadro de terceiro. Apresentação enganosa, baixa para leitura sem transação | Aberta. Sem ações sensíveis. Reavaliar hospedagem antes de introduzir contas ou operações de escrita. | RS-003 · SCR-066 |
+| A9 · T | Página em quadro de terceiro. Apresentação enganosa, baixa para leitura sem transação | Aceita pelo dono em 23/12/2026 apenas para a versão estática de leitura, sem transações. Reavaliar risco e hospedagem antes de qualquer função sensível, inclusive contas ou escrita. | RS-003 · SCR-066 |
 
 ## Política de conteúdo e recuperação
 No início de head, depois do charset e antes de recursos, usar meta http-equiv="Content-Security-Policy". Gerar os hashes SHA-256 em base64 dos blocos finais confiáveis, sem incluir campos editoriais em código executável. Substituir os marcadores abaixo no build. Bloquear emissão com marcadores vazios ou literais.
