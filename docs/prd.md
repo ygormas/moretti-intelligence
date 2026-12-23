@@ -20,7 +20,7 @@ O dono aprovou o [G2 e as três decisões arquiteturais](https://github.com/ygor
 - Protótipo aceito: `Moretti-Intelligence-G2.5.html`. SHA-256 dos bytes do HTML: `28ab592db6b0c4d13d52eb23cf5ed9cb87e307875c1c9752a795e3466ac31d08`.
 - A [conferência independente](https://github.com/ygormas/moretti-intelligence/pull/1#issuecomment-8005516556) confirmou a correção do contraste na capa clara. O protótipo orienta a UX. Recursos demonstrativos não ampliam o MVP.
 - ADRs 0001, 0002 e 0003 aceitos. A9 aceito exclusivamente para leitura estática. Reavaliar antes de qualquer função sensível.
-- Sínteses externas da v0.1.0 usam somente fontes oficiais HTTPS de nist.gov e subdomínios, segundo RS-001. A revisão humana confirma a autoria institucional.
+- Sínteses externas da v0.1.0 usam somente fontes oficiais HTTPS de nist.gov e subdomínios, segundo RS-001. Antes do envio público, a revisão humana confirma autoria e destino final após redirecionamentos. O build valida a URL localmente sem acessá-la e publica o href normalizado (HTTPS, porta padrão, sem credenciais).
 - Exceção ao §3 do STANDARDS aprovada para manter `moretti-intelligence` sem prefixo e preservar o nome público. MIT apenas para código. Conteúdo autoral, identidade visual e marcas têm direitos reservados. Preservar licenças de terceiros.
 - Autorizados cards e baseline em PR separado. Construção depende de priorização do portfólio e liberação do dono. Sem autorização de publicação.
 
@@ -37,7 +37,7 @@ O dono aprovou o [G2 e as três decisões arquiteturais](https://github.com/ygor
 ## Backlog e arquitetura
 [JSON de trabalho](backlog/requisitos.json) · [Publicação](adr/0001-static-publishing.md) · [Evidências](adr/0002-evidence.md) · [Stack e custos](adr/0003-stack-hosting.md) · [Regras](arquitetura/regras.md) · [Ameaças](threat-model.md).
 
-V2 e V3 no JSON indicam prioridade futura, não versões semânticas ou datas. RF-003 e RF-004 preservam coleta com aprovação humana e Security Evals. RF-005 trata de Evals editoriais posteriores. Reexaminar fontes, direitos, privacidade e custos antes de cada integração. Busca, voz, imagens, filtros, catálogos e laboratório interativo são demonstrações sem compromisso de entrega na v0.1.0. Não há confirmação da qualidade sonora.
+V2 e V3 no JSON indicam prioridades futuras. O G2 da v0.1.0 não autoriza construir S06–S08. Cada horizonte exige novo aceite formal e nova baseline conforme §13.2. RF-003 e RF-004 preservam coleta com aprovação humana e Security Evals. RF-005 trata de Evals editoriais posteriores. Reexaminar fontes, direitos, privacidade e custos antes de cada integração. Busca, voz, imagens, filtros, catálogos e laboratório interativo são demonstrações sem compromisso de entrega na v0.1.0. Não há confirmação da qualidade sonora.
 
 ## Esforço e tetos aprovados
 Estimativa técnica de 22/12/2026, sem histórico de velocidade deste portal. Cada linha corresponde a uma sessão com implementação, teste e registro do executor. Estimativa central considera reutilização do modelo e material editorial já curado. Margem para ajustes locais até o teto. Não inclui espera, revisão independente, produção de conteúdo ou correção extensa.
