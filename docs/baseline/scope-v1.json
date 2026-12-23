@@ -1,0 +1,472 @@
+{
+  "projeto": "Moretti Intelligence",
+  "id_projeto": "2026-007",
+  "versao": "0.1.0",
+  "estado": "aprovado",
+  "origem": "chatgpt",
+  "repositorio": "ygormas/moretti-intelligence",
+  "trilha": "M",
+  "nivel_asvs": "L2",
+  "modulos": [
+    {
+      "id": "M01 · Edição",
+      "descricao": "Capa, leitura, correções e autoria"
+    },
+    {
+      "id": "M02 · Evidências",
+      "descricao": "Versão, reprodução e avaliação"
+    },
+    {
+      "id": "M03 · Plataforma",
+      "descricao": "Validação, entrega e controles"
+    }
+  ],
+  "fases": [
+    "Leitura",
+    "Transversal",
+    "Evolução"
+  ],
+  "perfis": [
+    [
+      "Leitor",
+      "Consultar publicação",
+      "Público"
+    ],
+    [
+      "Editor",
+      "Preparar sínteses e textos",
+      "Curadoria privada"
+    ],
+    [
+      "Dono",
+      "Autorizar conteúdo e publicação",
+      "Aprovação protegida"
+    ],
+    [
+      "Avaliador",
+      "Reproduzir evidências",
+      "Leitura pública"
+    ]
+  ],
+  "dados_pessoais": [],
+  "premissas": [
+    [
+      "Privacidade",
+      "Sem contas de leitores, telemetria própria ou nomes pessoais na amostra. Crédito institucional. Tratar metadados operacionais dos provedores separadamente antes de ativar serviços."
+    ],
+    [
+      "Versões",
+      "MVP corresponde à v0.1.0. V2 e V3 são horizontes posteriores, sem data prometida."
+    ]
+  ],
+  "requisitos": [
+    {
+      "id": "RF-001",
+      "tipo": "funcional",
+      "modulo": "M01 · Edição",
+      "fase": "Leitura",
+      "titulo": "Ler, distinguir e corrigir matérias",
+      "ator": "Leitor",
+      "descricao": "Encontrar todas as matérias e distinguir fonte, autoria e leitura editorial.",
+      "regras": [
+        "Amostra inicial com pelo menos uma síntese externa e um texto autoral. Destacar a edição mais recente, desempatar por ID crescente e listar as demais por essa ordem.",
+        "Síntese exige instituição, URL original e Data original. Autoral exige assinatura institucional e não inventa origem externa. Todos exigem título, Data editorial, tipo, texto em português e declaração de auxílio de IA por texto e por imagem, se presente.",
+        "Correção preserva o ID e registra data, trecho afetado e motivo."
+      ],
+      "criterios": [
+        "Dada a amostra mínima, quando o leitor abre o destaque e volta à lista, então alcança cada texto exatamente uma vez na capa, vê tipo, crédito, datas rotuladas e avisos de IA.",
+        "Dada uma síntese, quando aberta, então há blocos distintos “O que diz a fonte” e “Leitura editorial” e link original. Dado texto próprio, quando aberto, então exibe “Autoral” e “Moretti Labs”, sem data original ou link fictício.",
+        "Dado bloco ausente ou opinião apresentada como fato da fonte, quando ocorre validação estrutural ou revisão humana, então rejeitar o item antes do envio público. Dada correção, quando publicada, então mostrar histórico datado. Dado índice vazio válido, quando a capa abre, então indicar ausência de edição."
+      ],
+      "onde_testar": "Capa, matéria e revisão editorial",
+      "prioridade": "MVP",
+      "complexidade": "Média",
+      "depende_de": "",
+      "aplicaveis": [
+        "RNF-001",
+        "RS-001",
+        "RS-003",
+        "RS-005"
+      ],
+      "risco": true
+    },
+    {
+      "id": "RF-002",
+      "tipo": "funcional",
+      "modulo": "M02 · Evidências",
+      "fase": "Leitura",
+      "titulo": "Conferir versão e reprodução",
+      "ator": "Avaliador",
+      "descricao": "Conferir o código que produziu a versão.",
+      "regras": [
+        "Usar SHA do build, não o do protótipo."
+      ],
+      "criterios": [
+        "Dado build autorizado, quando abro Engenharia aberta, então encontro SHA completo, permalink, versões e passos de checkout, instalação, verificação e build reproduzíveis em ambiente limpo.",
+        "Dada ausência de execução verificável, quando consulto Evals, então vejo Aguardando avaliação sem placar. Divergência de SHA impede publicação."
+      ],
+      "onde_testar": "Engenharia aberta e build",
+      "prioridade": "MVP",
+      "complexidade": "Média",
+      "depende_de": "",
+      "aplicaveis": [
+        "RNF-001",
+        "RS-002",
+        "RS-004"
+      ],
+      "risco": false
+    },
+    {
+      "id": "RNF-001",
+      "tipo": "nao-funcional",
+      "modulo": "M03 · Plataforma",
+      "fase": "Transversal",
+      "titulo": "Acessibilidade e identidade",
+      "ator": "Leitor",
+      "descricao": "Garantir leitura nos dois temas em /moretti-intelligence/.",
+      "regras": [
+        "Inter com fallback system-ui, logo Intelligence v2.1 horizontal ≥240 px na variante correta e tema claro pastel ou escuro."
+      ],
+      "criterios": [
+        "Dadas larguras de 360 e 1280 px, quando navego por Tab, Shift+Tab e Enter, então o primeiro atalho pula ao conteúdo e há foco visível, retorno, fonte, tema e Engenharia aberta sem rolagem horizontal.",
+        "Dado cada tema, quando medido o contraste, então texto comum ≥4,5:1, texto grande ≥3:1 e indicadores essenciais de interface ≥3:1."
+      ],
+      "onde_testar": "Chromium e medição de contraste",
+      "prioridade": "MVP",
+      "complexidade": "Alta",
+      "depende_de": "",
+      "aplicaveis": [],
+      "risco": false
+    },
+    {
+      "id": "RS-001",
+      "tipo": "seguranca",
+      "modulo": "M03 · Plataforma",
+      "fase": "Transversal",
+      "titulo": "Validar lote e origem",
+      "ator": "Editor",
+      "descricao": "Rejeitar conteúdo irregular antes de emitir o índice.",
+      "regras": [
+        "Para sínteses externas da v0.1.0, aceitar apenas fontes oficiais do NIST. No build, analisar a URL absoluta com WHATWG URL (new URL sem base), sem DNS, requisições HTTP ou resolução de redirecionamentos. Exigir protocol https:, username e password vazios, port vazio após normalização (porta padrão 443) e hostname DNS válido, igual a nist.gov ou terminado em .nist.gov com rótulos não vazios. Publicar somente o href normalizado. Autoral dispensa URL. Referência externa opcional segue as mesmas regras.",
+        "Campos aceitos: id, tipo, titulo, dataEditorial, iaTexto, autor, corpo, fonte, url, dataOriginal, sintese, leituraEditorial, correcoes, aprovado. Sem imagens no MVP. Tipos sintese e autoral. Campos de texto obrigatórios não vazios conforme RF-001. iaTexto e aprovado booleanos. Datas ISO de calendário até o dia da edição em Brasília, sem inversão cronológica. Máximo proposto de 64 KiB UTF-8 por registro e 1 MiB por lote.",
+        "Antes do envio ao Git público, o editor humano abre a referência, confere autoria institucional e destino final após eventuais redirecionamentos, aplica ao destino as mesmas restrições de URL e registra a URL final verificada. Reter em privado se o destino for desconhecido, inelegível ou não puder ser confirmado."
+      ],
+      "criterios": [
+        "Dado lote sintético, quando houver ID repetido, chave desconhecida, rascunho, texto ou aviso ausente, data futura, origem diversa, HTTP, excesso de um byte ou mistura inválida, então falhar sem artefato publicável.",
+        "Dados itens válidos no limite, quando processados, então gerar índice. Lista vazia é válida, arquivo ausente é erro.",
+        "Dadas URLs de teste, quando o validador local analisa os campos sem rede, então aceita https://nist.gov/, https://www.nist.gov/ e https://csrc.nist.gov/, normaliza https://NIST.GOV:443 para https://nist.gov/ e recusa HTTP, credenciais, porta 8443, nist.gov.exemplo.com, falsonist.gov, nist.gov@exemplo.com e host externo com nist.gov no caminho.",
+        "Dada uma referência externa, quando o editor humano verifica o destino final antes do envio público, então só libera a URL final oficial elegível. Se um redirecionamento sair do domínio permitido ou o destino não puder ser confirmado, retém a matéria em privado. Testar com evidências simuladas na revisão editorial."
+      ],
+      "onde_testar": "Validador local e CI",
+      "prioridade": "MVP",
+      "complexidade": "Alta",
+      "depende_de": "",
+      "aplicaveis": [],
+      "risco": true
+    },
+    {
+      "id": "RS-002",
+      "tipo": "seguranca",
+      "modulo": "M03 · Plataforma",
+      "fase": "Transversal",
+      "titulo": "Isolar PR, build e deploy",
+      "ator": "Dono",
+      "descricao": "Publicar somente uma revisão autorizada.",
+      "regras": [
+        "PR inclusive fork somente leitura e sem segredos de publicação. Ambiente github-pages restrito à main e revisor dono obrigatório."
+      ],
+      "criterios": [
+        "Dado PR, quando CI executa, então conferir título, Gitleaks, lint, testes, camadas, Semgrep e build. Demonstrar check obrigatório e Dependabot ativo.",
+        "Dada ausência de aprovação ou falha simulada em publicador falso local, quando ensaiado o deploy, então preservar versão anterior sem acessar produção. Publicar apenas artefato reconstruído da main e validado."
+      ],
+      "onde_testar": "CI, ambiente protegido e simulador local",
+      "prioridade": "MVP",
+      "complexidade": "Alta",
+      "depende_de": "",
+      "aplicaveis": [],
+      "risco": true
+    },
+    {
+      "id": "RS-003",
+      "tipo": "seguranca",
+      "modulo": "M03 · Plataforma",
+      "fase": "Transversal",
+      "titulo": "Restringir execução de conteúdo",
+      "ator": "Leitor",
+      "descricao": "Exibir dados como texto e limitar recursos com CSP.",
+      "regras": [
+        "Aplicar a política de docs/threat-model.md por meta antes de qualquer recurso. Não autorizar scripts inline genéricos."
+      ],
+      "criterios": [
+        "Dado HTML final, quando aberto, então scripts e estilos legítimos com hash funcionam, sem handlers HTML.",
+        "Dado trecho sem hash no teste local, quando renderizado, então o navegador bloqueia a execução e o texto editorial permanece literal."
+      ],
+      "onde_testar": "HTML final no Chromium",
+      "prioridade": "MVP",
+      "complexidade": "Alta",
+      "depende_de": "",
+      "aplicaveis": [],
+      "risco": true
+    },
+    {
+      "id": "RS-004",
+      "tipo": "seguranca",
+      "modulo": "M03 · Plataforma",
+      "fase": "Transversal",
+      "titulo": "Proteger cadeia de fornecimento",
+      "ator": "Dono",
+      "descricao": "Verificar integridade dos componentes e artefatos.",
+      "regras": [
+        "Ações por SHA completo, dependências exatas com lock, revisão de autoria, manutenção e necessidade."
+      ],
+      "criterios": [
+        "Dada ação sem SHA ou lock divergente, quando verificado o PR, então falhar.",
+        "Dado pacote de deploy alterado ou SHA divergente, quando validado o resumo de integridade contra a saída do build confiável, então rejeitar."
+      ],
+      "onde_testar": "CI e verificação de artefato",
+      "prioridade": "MVP",
+      "complexidade": "Alta",
+      "depende_de": "",
+      "aplicaveis": [],
+      "risco": true
+    },
+    {
+      "id": "RS-005",
+      "tipo": "seguranca",
+      "modulo": "M03 · Plataforma",
+      "fase": "Transversal",
+      "titulo": "Proteger aprovação e histórico",
+      "ator": "Dono",
+      "descricao": "Evitar publicação sem atribuição ou por conta indevida.",
+      "regras": [
+        "MFA do aprovador, proteção contra bypass, revisão humana antes do push e nenhuma credencial em logs públicos."
+      ],
+      "criterios": [
+        "Dada conta sem autorização, quando solicita deploy, então bloquear. Evidenciar MFA do dono sem expor dados de recuperação.",
+        "Dada aprovação, quando conferido o histórico restrito, então recuperar ator, horário, SHA e execução. Em suspeita de comprometimento suspender deploy e revogar acessos."
+      ],
+      "onde_testar": "Configuração e ensaio isolado",
+      "prioridade": "MVP",
+      "complexidade": "Alta",
+      "depende_de": "",
+      "aplicaveis": [],
+      "risco": true
+    },
+    {
+      "id": "RF-003",
+      "tipo": "funcional",
+      "modulo": "M01 · Edição",
+      "fase": "Evolução",
+      "titulo": "Coletar fontes automaticamente",
+      "ator": "Avaliador",
+      "descricao": "Coletar fontes automaticamente em etapa posterior ao MVP.",
+      "regras": [
+        "Exigir revisão humana e novo exame de riscos."
+      ],
+      "criterios": [
+        "Dado cenário autorizado, quando a etapa roda, então gerar candidatos deduplicados para revisão privada.",
+        "Dada evidência incompleta, quando a etapa termina, então reter origens não autorizadas."
+      ],
+      "onde_testar": "Ambiente futuro isolado",
+      "prioridade": "V2",
+      "complexidade": "Alta",
+      "depende_de": "RF-001",
+      "aplicaveis": [
+        "RS-001",
+        "RS-005"
+      ],
+      "risco": true
+    },
+    {
+      "id": "RF-004",
+      "tipo": "funcional",
+      "modulo": "M02 · Evidências",
+      "fase": "Evolução",
+      "titulo": "Executar Security Evals",
+      "ator": "Avaliador",
+      "descricao": "Executar Security Evals em etapa posterior ao MVP.",
+      "regras": [
+        "Exigir revisão humana e novo exame de riscos."
+      ],
+      "criterios": [
+        "Dado cenário autorizado, quando a etapa roda, então vincular casos congelados, revisão, diff e reteste.",
+        "Dada evidência incompleta, quando a etapa termina, então separar replay e inferência sem comparar gabaritos distintos."
+      ],
+      "onde_testar": "Ambiente futuro isolado",
+      "prioridade": "V2",
+      "complexidade": "Alta",
+      "depende_de": "RF-002",
+      "aplicaveis": [
+        "RS-002",
+        "RS-004"
+      ],
+      "risco": false
+    },
+    {
+      "id": "RF-005",
+      "tipo": "funcional",
+      "modulo": "M02 · Evidências",
+      "fase": "Evolução",
+      "titulo": "Avaliar fidelidade editorial",
+      "ator": "Avaliador",
+      "descricao": "Avaliar fidelidade editorial em etapa posterior ao MVP.",
+      "regras": [
+        "Exigir revisão humana e novo exame de riscos."
+      ],
+      "criterios": [
+        "Dado cenário autorizado, quando a etapa roda, então comparar síntese e fonte com rubrica versionada.",
+        "Dada evidência incompleta, quando a etapa termina, então suspender pontuação sem fonte verificável."
+      ],
+      "onde_testar": "Ambiente futuro isolado",
+      "prioridade": "V3",
+      "complexidade": "Alta",
+      "depende_de": "RF-004",
+      "aplicaveis": [
+        "RS-002",
+        "RS-004"
+      ],
+      "risco": false
+    }
+  ],
+  "baseline": {
+    "versao": 1,
+    "aprovado_em": "2026-12-23",
+    "sha_revisado": "cd217282879d08a8bd9dd3e96e9d8c094db69bdd",
+    "sha_documentos": "42c25f92f2802b27834b2a3ed69c0f05d1ee9926",
+    "prototipo": "Moretti-Intelligence-G2.5.html",
+    "sha256_prototipo": "28ab592db6b0c4d13d52eb23cf5ed9cb87e307875c1c9752a795e3466ac31d08",
+    "decisoes": [
+      "https://github.com/ygormas/moretti-intelligence/pull/1#issuecomment-8005314514",
+      "https://github.com/ygormas/moretti-intelligence/pull/1#issuecomment-8005538214"
+    ],
+    "escopo": "O aceite abrange S01–S05 (MVP), com construção condicionada à priorização do portfólio e liberação pelo dono. S06–S08 (V2 e V3) são somente planejamento. Esta v1 não autoriza sua construção. Exigir nova aprovação formal e nova baseline para cada horizonte (§13.2).",
+    "regra": "Imutável após integração na main. Alterações passam pelo processo de evolução."
+  },
+  "slices": [
+    {
+      "id": "S01",
+      "titulo": "Verificar PR e isolar permissões",
+      "marco": "MVP",
+      "requisitos": [
+        "RS-002",
+        "RS-004"
+      ],
+      "depende_de": [],
+      "onde_testar": "PR de teste e configurações de proteção do GitHub",
+      "manual": true,
+      "linear": "PRO-226"
+    },
+    {
+      "id": "S02",
+      "titulo": "Validar a amostra editorial",
+      "marco": "MVP",
+      "requisitos": [
+        "RF-001",
+        "RS-001"
+      ],
+      "depende_de": [
+        "S01"
+      ],
+      "onde_testar": "Comando de validação editorial e índice gerado",
+      "manual": true,
+      "linear": "PRO-227"
+    },
+    {
+      "id": "S03",
+      "titulo": "Ler capa, lista e matérias nos dois temas",
+      "marco": "MVP",
+      "requisitos": [
+        "RF-001",
+        "RNF-001",
+        "RS-003"
+      ],
+      "depende_de": [
+        "S02"
+      ],
+      "onde_testar": "Capa e matéria em /moretti-intelligence/",
+      "manual": true,
+      "linear": "PRO-228"
+    },
+    {
+      "id": "S04",
+      "titulo": "Reproduzir o build e conferir a versão",
+      "marco": "MVP",
+      "requisitos": [
+        "RF-002",
+        "RS-004"
+      ],
+      "depende_de": [
+        "S03"
+      ],
+      "onde_testar": "Engenharia aberta e comando de build em checkout limpo",
+      "manual": true,
+      "linear": "PRO-229"
+    },
+    {
+      "id": "S05",
+      "titulo": "Ensaiar autorização, falha e recuperação",
+      "marco": "MVP",
+      "requisitos": [
+        "RS-002",
+        "RS-005"
+      ],
+      "depende_de": [
+        "S04"
+      ],
+      "onde_testar": "Ambiente protegido do GitHub e publicador local em memória",
+      "manual": true,
+      "linear": "PRO-230"
+    },
+    {
+      "id": "S06",
+      "titulo": "Coletar candidatos para revisão privada",
+      "marco": "V2",
+      "requisitos": [
+        "RF-003",
+        "RS-001",
+        "RS-005"
+      ],
+      "depende_de": [
+        "S05"
+      ],
+      "onde_testar": "Entrada do coletor e fila privada de revisão",
+      "manual": true,
+      "linear": "PRO-231"
+    },
+    {
+      "id": "S07",
+      "titulo": "Relacionar Security Evals a versões do portal",
+      "marco": "V2",
+      "requisitos": [
+        "RF-004",
+        "RS-002",
+        "RS-004"
+      ],
+      "depende_de": [
+        "S05"
+      ],
+      "onde_testar": "Entrada do avaliador e relatório de evidências",
+      "manual": true,
+      "linear": "PRO-232"
+    },
+    {
+      "id": "S08",
+      "titulo": "Avaliar fidelidade editorial",
+      "marco": "V3",
+      "requisitos": [
+        "RF-005",
+        "RS-001",
+        "RS-005",
+        "RS-002",
+        "RS-004"
+      ],
+      "depende_de": [
+        "S06",
+        "S07"
+      ],
+      "onde_testar": "Relatório editorial e referência privada da matéria",
+      "manual": true,
+      "linear": "PRO-233"
+    }
+  ]
+}
