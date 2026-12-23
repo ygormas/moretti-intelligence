@@ -1,7 +1,7 @@
 # 0001 — Publicação estática e separação de permissões
 - Origem: chatgpt · 2026-12-22
 - Data inicial: 2026-12-20
-- Status: proposta
+- Status: aceita em 2026-12-23
 - Requisitos: RF-001, RNF-001, RS-001, RS-002
 
 ## Contexto
@@ -18,7 +18,7 @@ O portal público precisa manter crédito e contexto editorial, funcionar sob /m
 Uma API persistente facilitaria atualizações imediatas, mas exigiria operação adicional. Acesso a feeds pelo navegador impediria garantir a mesma seleção revisada para todos.
 
 ## Consequências
-Cada edição exige build. Custo e tetos propostos no [ADR 0003](0003-stack-hosting.md) e no [PRD](../prd.md). Falha prévia mantém a versão no ar. Se o problema surgir depois, reverter por PR e publicar a reconstrução do último conteúdo aprovado com nova autorização. Não apagar histórico.
+Cada edição exige build. Custo e tetos aprovados no [ADR 0003](0003-stack-hosting.md) e no [PRD](../prd.md). Falha prévia mantém a versão no ar. Se o problema surgir depois, reverter por PR e publicar a reconstrução do último conteúdo aprovado com nova autorização. Não apagar histórico.
 
 ## Aprovação e ensaio
 O dono autoriza cada deploy pelo ambiente github-pages com revisor obrigatório, branch main e bypass desabilitado. Sem essas proteções não publicar. O PR de fork usa pull_request com leitura mínima, sem segredos ou execução privilegiada. Não consumir artefato nem cache de origem não confiável no deploy.
