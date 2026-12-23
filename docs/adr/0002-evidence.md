@@ -1,7 +1,7 @@
 # 0002 — Evidências por versão
 - Origem: chatgpt · 2026-12-22
 - Data inicial: 2026-12-20
-- Status: proposta
+- Status: aceita em 2026-12-23
 - Requisitos: RF-002, RS-002
 
 ## Contexto
