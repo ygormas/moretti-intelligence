@@ -1,9 +1,9 @@
 # Moretti Intelligence
 - Origem: chatgpt · 2026-12-22
 
-Portal editorial e aplicação de referência para Evals. Projeto próprio, bucket personal proposto. Nome público sem prefixo por decisão de nome do G1. Confirmar exceção do §3 com o dono. Não renomear. Trilha M, alvo ASVS L2. Localização privada do Drive registrada no PRO-182, sem expor o link aqui.
+Portal editorial e aplicação de referência para Evals. Projeto próprio, exceção ao prefixo de bucket do §3 aprovada em 23/12/2026. Manter moretti-intelligence. MIT só para código, conforme README. Trilha M, alvo ASVS L2. Localização privada do Drive registrada no PRO-182, sem expor o link aqui.
 
-Leia STANDARDS.md do ygormas/index, o card, docs/prd.md, docs/backlog/requisitos.json, docs/adr/, docs/arquitetura/ e docs/threat-model.md. No G2 os documentos são propostas. Após aprovação, usar a baseline congelada e os slices do Linear.
+Leia STANDARDS.md do ygormas/index, o card, docs/prd.md, docs/backlog/requisitos.json, docs/adr/, docs/arquitetura/ e docs/threat-model.md. G2 aprovado em 23/12/2026. Antes da construção, aguardar priorização do portfólio. Após integração da baseline, usar a baseline congelada e os slices do Linear.
 
 Em 22/12/2026 o dono confirmou amostra manual com sínteses e autoria própria, coleta e Security Evals posteriores. Preservar React, TypeScript, Node.js e destino Pages. Não ampliar escopo, alterar controles, dados, custo, datas ou publicar sem autorização. Nenhum segredo, rascunho real ou dado privado. Apenas o dono libera Todo e faz merge. Revisor independente só comenta.
 
