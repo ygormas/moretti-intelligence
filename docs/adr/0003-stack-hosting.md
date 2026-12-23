@@ -1,6 +1,6 @@
 # 0003 — Stack e hospedagem
 - Origem: chatgpt · 2026-12-22
-- Status: proposta · complementa 0001 e 0002
+- Status: aceita em 2026-12-23 · complementa 0001 e 0002
 - Requisitos: RF-001, RF-002, RNF-001, RS-001 a RS-005
 
 ## Contexto
