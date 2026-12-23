@@ -2,7 +2,7 @@
   "projeto": "Moretti Intelligence",
   "id_projeto": "2026-007",
   "versao": "0.1.0",
-  "estado": "proposta",
+  "estado": "aprovado",
   "origem": "chatgpt",
   "repositorio": "ygormas/moretti-intelligence",
   "trilha": "M",
@@ -147,12 +147,13 @@
       "ator": "Editor",
       "descricao": "Rejeitar conteúdo irregular antes de emitir o índice.",
       "regras": [
-        "Somente origem HTTPS exata https://www.nist.gov na amostra externa, sem credenciais. URL opcional no autoral somente como referência validada.",
+        "Na v0.1.0 somente fontes oficiais do NIST para sínteses externas. Interpretar a URL absoluta com parser padrão. Exigir HTTPS sem credenciais, nome de host DNS válido normalizado em minúsculas igual a nist.gov ou terminado em .nist.gov com rótulos não vazios. Não comparar a URL bruta por substring. Verificar cada destino antes de seguir redirecionamentos. Confirmar caráter oficial na revisão editorial. Autoral dispensa URL. Referência externa opcional segue a mesma validação.",
         "Campos aceitos: id, tipo, titulo, dataEditorial, iaTexto, autor, corpo, fonte, url, dataOriginal, sintese, leituraEditorial, correcoes, aprovado. Sem imagens no MVP. Tipos sintese e autoral. Campos de texto obrigatórios não vazios conforme RF-001. iaTexto e aprovado booleanos. Datas ISO de calendário até o dia da edição em Brasília, sem inversão cronológica. Máximo proposto de 64 KiB UTF-8 por registro e 1 MiB por lote."
       ],
       "criterios": [
         "Dado lote sintético, quando houver ID repetido, chave desconhecida, rascunho, texto ou aviso ausente, data futura, origem diversa, HTTP, excesso de um byte ou mistura inválida, então falhar sem artefato publicável.",
-        "Dados itens válidos no limite, quando processados, então gerar índice. Lista vazia é válida, arquivo ausente é erro."
+        "Dados itens válidos no limite, quando processados, então gerar índice. Lista vazia é válida, arquivo ausente é erro.",
+        "Dadas URLs de teste, quando validado o domínio, então aceitar https://nist.gov/ e https://www.nist.gov/ e https://csrc.nist.gov/ e recusar HTTP, credenciais, nist.gov.exemplo.com, falsonist.gov, origem externa com nist.gov no caminho e redirecionamento para host não autorizado."
       ],
       "onde_testar": "Validador local e CI",
       "prioridade": "MVP",
